@@ -12,7 +12,7 @@ Entry for [One Line, Real Laughs: Life With AI Assistants](https://make.fun/boun
 
 ## How it works
 
-`main.py` (Python standard library only) writes the one-liner to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). Before writing it asserts the line is non-blank, contains no newline, and is 1–140 characters long, matching the competition gate.
+`main.py` (Python standard library only) writes the one-liner to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`). Before writing, a `validate()` helper checks the line is non-blank, contains no newline, is 1–140 characters long, and round-trips cleanly through UTF-8 — matching the competition gate and surfacing any encoding problem locally instead of at the scorer.
 
 Run it locally:
 

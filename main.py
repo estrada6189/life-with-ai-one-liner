@@ -13,15 +13,27 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the trimmed line, or raise if it would fail the gate."""
+    line = line.strip()
+    if not line:
+        raise ValueError("line must not be blank")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line")
+    if not 1 <= len(line) <= 140:
+        raise ValueError(f"line must be 1-140 chars, got {len(line)}")
+    # Round-trip through UTF-8 so encoding problems surface here,
+    # not at the sealed scorer.
+    line.encode("utf-8").decode("utf-8")
+    return line
+
+
 def main() -> None:
-    line = LINE.strip()
-    assert line, "line must not be blank"
-    assert "\n" not in line and "\r" not in line, "line must be a single line"
-    assert 1 <= len(line) <= 140, f"line must be 1-140 chars, got {len(line)}"
+    line = validate(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(line)
 
 
